@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>حياة | Hayah — عِش اللغة</title>
-<meta name="description" content="لعبة قصة تفاعلية: تعيش اللغة وتتعلم قراءتها وكتابتها.">
+<meta name="description" content="لعبة قصة تفاعلية: تعيش اللغة وتتعلم قراءتها وكتابتها من غير ما تحس إنك بتذاكر.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
@@ -14,14 +14,25 @@
 
   <!-- شاشة البداية -->
   <section id="screen-title" class="screen active">
+    <div class="title-art" id="title-art"></div>
     <div class="title-box">
       <div class="logo">حَيَاة</div>
       <div class="tagline">مش بتتعلم اللغة… بتعيشها</div>
-      <p class="pitch">مسلسل تفاعلي: الكلام تفهمه بالسمع، بس أبواب الحكاية <b>مكتوبة</b>.<br>اقرأ صح تفتح أسرار، اقرأ غلط تتحمل النتيجة.</p>
+      <p class="pitch">مسلسل تفاعلي: اعمل شخصيتك، اختار حياتك، وعِش مواقف حقيقية.
+      الكلام تفهمه بالسمع، بس أبواب الحكاية <b>مكتوبة</b> — ولغتك بتتحسن من غير ما تحس إنك بتذاكر.</p>
       <button class="btn big gold" id="btn-start">▶ ابدأ حكايتك</button>
       <button class="btn ghost" id="btn-continue">كمّل من آخر مرة</button>
     </div>
     <footer class="brand">إعداد م. حمزة شريف</footer>
+  </section>
+
+  <!-- إنشاء الشخصية -->
+  <section id="screen-create" class="screen">
+    <h2 class="season">مين إنت في الحكاية؟ 🎭</h2>
+    <div id="hero-cards" class="hero-cards"></div>
+    <h2 class="season" style="margin-top:22px">اختار حياتك 🧭</h2>
+    <div id="path-cards" class="path-cards"></div>
+    <button class="btn big gold" id="btn-begin" disabled>ابدأ الحياة دي ▶</button>
   </section>
 
   <!-- الخريطة -->
@@ -29,9 +40,11 @@
     <header class="hud">
       <span class="hud-item">💰 <b id="hud-coins">0</b></span>
       <span class="hud-item">⭐ <b id="hud-rep">0</b></span>
+      <span class="hud-item">📖 <b id="hud-level">١</b></span>
       <button class="btn small" id="btn-city">🏙️ مدينتك</button>
       <button class="btn small" id="btn-keepsakes">🎁 تذكاراتك</button>
     </header>
+    <div id="whoami" class="whoami"></div>
     <h2 class="season">الموسم ١ — القاهرة 🇪🇬</h2>
     <div id="map-nodes" class="map-nodes"></div>
     <p class="soon">مواسم جاية: مدن جديدة ولغات جديدة… 🌍</p>
@@ -41,9 +54,15 @@
   <section id="screen-scene" class="screen">
     <header class="hud">
       <span class="hud-item">💰 <b id="hud-coins-2">0</b></span>
+      <span class="hud-item">📖 <b id="hud-level-2">١</b></span>
       <button class="btn small" id="btn-exit-scene">🗺️ الخريطة</button>
     </header>
     <div id="scene-place" class="scene-place"></div>
+    <div id="scene-stage" class="scene-stage">
+      <div id="stage-bg" class="stage-bg"></div>
+      <div id="stage-hero" class="stage-actor hero"></div>
+      <div id="stage-char" class="stage-actor char"></div>
+    </div>
     <div id="scene-log" class="scene-log"></div>
     <div id="scene-actions" class="scene-actions"></div>
   </section>
@@ -69,6 +88,8 @@
   </section>
 
 </div>
+<script src="js/art.js"></script>
+<script src="js/characters.js"></script>
 <script src="js/scenes.js"></script>
 <script src="js/game.js"></script>
 </body>
